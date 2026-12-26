@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, withBase } from '../data/site';
+---
+
+<BaseLayout
+  title="About"
+  description={`About ${SITE.author}, creator of ${SITE.title}.`}
+>
+  <section class="prose-header">
+    <div class="container stack-md">
+      <h1>About {SITE.author}</h1>
+      <p class="hero-lead" style="margin-block-start: 0;">
+        {SITE.role}. Building open-source Python tools, reproducible comparative transcriptomics
+        pipelines, and privacy-first manuscript utilities.
+      </p>
+      <div class="hero-actions" style="margin-block-start: 0;">
+        <a href={SITE.githubUrl} class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+          GitHub
+        </a>
+        <a href={SITE.scholarUrl} class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+          Google Scholar
+        </a>
+        <a href={SITE.linkedinUrl} class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+          LinkedIn
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container prose" style="padding-block-end: var(--space-7);">
+    <h2>What I Build</h2>
+    <p>
+      My work focuses on vaccine and antiviral immunology and viral immunopathogenesis—alongside
+      open-source computational pipelines that help researchers analyze multi-species bulk RNA-seq
+      data (such as <a href={withBase('/pipelines/phylodeconv/')}><code>phylodeconv</code></a>)
+      and clean or prepare scientific manuscripts without sacrificing privacy.
+    </p>
+
+    <h2>Why Everything Here Is Always Free</h2>
+    <p>
+      Every tool linked from <strong>{SITE.title}</strong> runs for <strong>$0 without a credit card</strong>,
+      so links stay alive permanently without recurring server bills:
+    </p>
+    <ul>
+      <li><strong>Hub &amp; Browser Web Apps:</strong> Built with Astro and deployed automatically to GitHub Pages.</li>
+      <li><strong>Python Data Apps:</strong> Deployed from public GitHub repos to Streamlit Community Cloud.</li>
+      <li><strong>Heavy ML Demos:</strong> Up to 2 free Gradio Spaces on Hugging Face (16 GB RAM, optional ZeroGPU).</li>
+      <li><strong>GPU Training &amp; Notebooks:</strong> Linked directly to Google Colab.</li>
+      <li><strong>Privacy-Sensitive LLM Tools:</strong> Packaged as local CLI / Ollama apps so data never leaves the user's machine.</li>
+    </ul>
+
+    <h2>Add or Update Content</h2>
+    <p>
+      Site settings live in <code>src/data/site.ts</code>. To add a new pipeline card, follow the
+      <a href={withBase('/guides/adding-a-pipeline/')}>Adding a Pipeline guide</a>.
+    </p>
+  </section>
+</BaseLayout>

@@ -1,0 +1,111 @@
+---
+import '../styles/global.css';
+import ThemeToggle from '../components/ThemeToggle.astro';
+import { SITE, withBase } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = SITE.tagline } = Astro.props;
+const pageTitle = title ? `${title} | ${SITE.title}` : SITE.title;
+const currentPath = Astro.url.pathname;
+
+const navItems = [
+  { label: 'Home', href: withBase('/') },
+  { label: 'Pipelines', href: withBase('/pipelines/') },
+  { label: '.docx Cleaner', href: withBase('/tools/docx-cleaner/') },
+  { label: 'Guides', href: withBase('/guides/') },
+  { label: 'About', href: withBase('/about/') },
+];
+
+function isCurrent(href: string): boolean {
+  const cleanHref = href.endsWith('/') ? href : `${href}/`;
+  const cleanCurrent = currentPath.endsWith('/') ? currentPath : `${currentPath}/`;
+  if (cleanHref === withBase('/')) {
+    return cleanCurrent === cleanHref;
+  }
+  return cleanCurrent.startsWith(cleanHref);
+}
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      try {
+        const saved = localStorage.getItem('color-scheme');
+        if (saved === 'light' || saved === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = saved;
+        }
+      } catch {}
+    </script>
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body>
+    <a href="#content" class="skip-link visually-hidden">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href={withBase('/')} class="brand">
+          <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="#0b6e6f" />
+            <g fill="none" stroke="#f8f7f3" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 20h14l6 12h12" />
+              <path d="M16 44h14l6-12" />
+              <circle cx="14" cy="20" r="3.5" fill="#f8f7f3" />
+              <circle cx="14" cy="44" r="3.5" fill="#f8f7f3" />
+              <circle cx="50" cy="32" r="4" fill="#f0b35e" stroke="#f0b35e" />
+            </g>
+          </svg>
+          <span>{SITE.title}</span>
+        </a>
+
+        <div class="header-controls">
+          <nav aria-label="Primary">
+            <ul class="nav-list">
+              {navItems.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    aria-current={isCurrent(item.href) ? 'page' : undefined}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <ThemeToggle />
+        </div>
+      </div>
+    </header>
+
+    <main id="content" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>
+          © 2026 {SITE.author} · Built with <a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a> &amp; hosted free on GitHub Pages.
+        </p>
+        <ul class="footer-links">
+          <li><a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href={SITE.scholarUrl} target="_blank" rel="noopener noreferrer">Google Scholar</a></li>
+          <li><a href={SITE.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href={withBase('/guides/adding-a-pipeline/')}>Add a Pipeline</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

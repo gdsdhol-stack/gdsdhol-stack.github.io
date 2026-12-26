@@ -1,0 +1,100 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { RUNTIME_META, withBase } from '../../data/site';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('pipelines');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { data } = entry;
+const runtime = RUNTIME_META[data.runtime];
+const launchHref = data.launchPath ? withBase(data.launchPath) : data.launchUrl;
+const isExternalLaunch = !data.launchPath && Boolean(data.launchUrl);
+---
+
+<BaseLayout title={data.title} description={data.summary}>
+  <article>
+    <header class="prose-header">
+      <div class="container stack-md">
+        <a href={withBase('/pipelines/')} style="font-size: var(--text-sm); font-weight: 600;">
+          ← Back to Pipelines
+        </a>
+        <div class="meta-bar" style="margin-block-start: 0;">
+          <span class={`badge ${runtime.badgeClass}`}>
+            <span aria-hidden="true">{runtime.icon}</span>
+            <span>{runtime.label}</span>
+          </span>
+          <span class="tag">{data.category}</span>
+          <span class="muted" style="font-size: var(--text-sm);">
+            Host: {runtime.host} · {runtime.sleep}
+          </span>
+          {data.isTemplate && <span class="badge badge-template">Template</span>}
+        </div>
+        <h1>{data.title}</h1>
+        <p class="hero-lead" style="margin-block-start: 0;">{data.summary}</p>
+        <div class="hero-actions" style="margin-block-start: var(--space-2);">
+          {launchHref && (
+            <a
+              href={launchHref}
+              class="btn btn-primary"
+              {...(isExternalLaunch ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            >
+              {data.runtime === 'browser' ? 'Open Tool Now' : 'Launch Web App'}
+            </a>
+          )}
+          {data.repoUrl && (
+            <a
+              href={data.repoUrl}
+              class="btn btn-secondary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View Source on GitHub
+            </a>
+          )}
+        </div>
+      </div>
+    </header>
+
+    <div class="container stack-lg">
+      {data.image && (
+        <figure style="max-inline-size: 56rem;">
+          <img
+            src={withBase(data.image)}
+            alt={data.imageAlt ?? ''}
+            width="1200"
+            height="675"
+            class="pipeline-card-media"
+            fetchpriority="high"
+          />
+        </figure>
+      )}
+
+      {data.privacyNote && (
+        <aside class="privacy-note" style="max-inline-size: 68ch;" aria-label="Privacy and runtime note">
+          <span aria-hidden="true">🔒</span>
+          <p>{data.privacyNote}</p>
+        </aside>
+      )}
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      {data.tags.length > 0 && (
+        <ul class="tag-list" aria-label="Pipeline tags">
+          {data.tags.map((tag) => (
+            <li class="tag">{tag}</li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </article>
+</BaseLayout>

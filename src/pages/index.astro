@@ -1,0 +1,157 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PipelineCard from '../components/PipelineCard.astro';
+import { SITE, withBase } from '../data/site';
+
+const allPipelines = (await getCollection('pipelines')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+const featured = allPipelines.filter((p) => p.data.featured);
+---
+
+<BaseLayout description={SITE.tagline}>
+  <section class="hero">
+    <div class="container">
+      <p class="hero-eyebrow">
+        <span aria-hidden="true">◆</span>
+        <span>{SITE.author} · {SITE.role}</span>
+      </p>
+      <h1>{SITE.title}</h1>
+      <p class="hero-lead">
+        {SITE.tagline} Hosted free on GitHub Pages so the hub never sleeps—linking browser-based
+        utilities, Streamlit dashboards, Gradio demos, and reproducible Python workflows.
+      </p>
+      <div class="hero-actions">
+        <a href={withBase('/pipelines/phylodeconv/')} class="btn btn-primary">
+          Explore phylodeconv
+        </a>
+        <a href={withBase('/tools/docx-cleaner/')} class="btn btn-secondary">
+          Open .docx Cleaner
+        </a>
+        <a href={SITE.scholarUrl} class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+          Google Scholar
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="featured-heading">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 id="featured-heading">Featured Pipelines &amp; Tools</h2>
+          <p>
+            Open-source bioinformatics workflows and zero-install research utilities built for
+            reproducibility and privacy.
+          </p>
+        </div>
+        <a href={withBase('/pipelines/')} class="btn btn-secondary">
+          All Pipelines &amp; Templates ({allPipelines.length})
+        </a>
+      </div>
+
+      <div class="card-grid">
+        {featured.map((entry) => (
+          <PipelineCard entry={entry} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="spotlight-heading">
+    <div class="container">
+      <div class="spotlight">
+        <div class="spotlight-meta">
+          <span class="badge badge-browser" style="align-self: flex-start;">
+            <span aria-hidden="true">⚡</span>
+            <span>Live In-Browser Tool · Zero Uploads</span>
+          </span>
+          <h2 id="spotlight-heading">.docx Unicode &amp; Metadata Cleaner</h2>
+          <p class="muted">
+            Clean Word manuscripts right inside this tab. Your file never leaves your computer—making
+            it faster, safer, and completely free to run for unlimited visitors.
+          </p>
+          <div class="hero-actions" style="margin-block-start: var(--space-2);">
+            <a href={withBase('/tools/docx-cleaner/')} class="btn btn-primary">
+              Open .docx Cleaner
+            </a>
+            <a href={withBase('/pipelines/docx-cleaner/')} class="btn btn-secondary">
+              How it works
+            </a>
+          </div>
+        </div>
+        <ul class="checklist" aria-label="Included cleaning features">
+          <li><span aria-hidden="true">✓</span><span>Removes zero-width, soft-hyphen, BOM, bidi, and Unicode tag characters</span></li>
+          <li><span aria-hidden="true">✓</span><span>Normalizes NBSP, en/em/thin/hair, and ideographic spaces to ASCII space</span></li>
+          <li><span aria-hidden="true">✓</span><span>Preserves italics, bold, equations, tables, and Zotero/EndNote XML fields</span></li>
+          <li><span aria-hidden="true">✓</span><span>Wipes author, timestamps, company, and hyperlink-base metadata</span></li>
+          <li><span aria-hidden="true">✓</span><span>Includes an instant report listing every cleaned code point</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="stack-heading">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 id="stack-heading">Always-Free Hosting Blueprint</h2>
+          <p>
+            Every tier stays at $0 without a credit card. Pick the lightest host that fits each
+            Python or data-science pipeline.
+          </p>
+        </div>
+        <a href={withBase('/guides/adding-a-pipeline/')} class="btn btn-secondary">
+          Read Setup Guide
+        </a>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption class="visually-hidden">Free hosting tiers for each pipeline type</caption>
+          <thead>
+            <tr>
+              <th scope="col">Pipeline Type</th>
+              <th scope="col">Where It Runs</th>
+              <th scope="col">Sleep / Limits</th>
+              <th scope="col">Best For</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">In-Browser App</th>
+              <td>GitHub Pages (this site)</td>
+              <td>Never sleeps · unlimited users</td>
+              <td>File cleaners, XML/CSV tools, calculators, visualizers</td>
+            </tr>
+            <tr>
+              <th scope="row">Python Web UI</th>
+              <td>Streamlit Community Cloud</td>
+              <td>Unlimited public apps · sleeps after 12h</td>
+              <td><code>phylodeconv</code>, <code>pandas</code>, QC dashboards, plots</td>
+            </tr>
+            <tr>
+              <th scope="row">ML / Heavy Demo</th>
+              <td>Hugging Face Spaces (Gradio)</td>
+              <td>Up to 2 free · 16 GB RAM · 48h sleep</td>
+              <td>Models needing RAM or occasional ZeroGPU quota</td>
+            </tr>
+            <tr>
+              <th scope="row">GPU Notebook</th>
+              <td>Google Colab</td>
+              <td>On-demand free T4 quota</td>
+              <td>Fine-tuning, long analyses, reproducible tutorials</td>
+            </tr>
+            <tr>
+              <th scope="row">Local Private LLM</th>
+              <td>Local CLI / Ollama</td>
+              <td>100% offline</td>
+              <td>Private manuscript rewriting, large local datasets</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

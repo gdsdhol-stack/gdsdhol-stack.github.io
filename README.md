@@ -1,42 +1,24 @@
-# Gagan's Science Stack — Astro + GitHub Pages Hub
+# Gagandeep Singh, Ph.D.
 
-Live target: **https://gdsdhol-stack.github.io/**
+Academic website built with Astro (`https://gdsdhol-stack.github.io/`).
 
-A clean, **always-free ($0)** Astro website for Gagandeep Singh's immunovirology, bulk RNA-seq, and scientific writing pipelines.
-
-It includes:
-- Featured pipeline cards for [`phylodeconv`](src/content/pipelines/phylodeconv.md), [`.docx` Unicode & Metadata Cleaner](src/pages/tools/docx-cleaner.astro) (live in-browser!), and [Local Manuscript Writing-Style Tool](src/content/pipelines/writing-style-tool.md), plus reusable templates for Streamlit Cloud and Hugging Face Gradio Spaces.
-- Pre-configured **GitHub Actions workflow** (`.github/workflows/deploy.yml`) using Node 24 for Astro 7.
-- Auto light/dark theme, accessible semantic HTML, responsive layout, and live search/filtering.
-
----
-
-## 1. Run Locally
+## Local preview
 
 ```bash
-export PATH="/opt/homebrew/bin:$PATH"
 npm install
 npm run dev
 ```
 
-Open the printed `http://localhost:4321` link in your browser.
+## Build
 
----
+```bash
+npm run build
+```
 
-## 2. Publish Free to GitHub Pages
+## Optional portrait
 
-Your public repo [`gdsdhol-stack/gdsdhol-stack.github.io`](https://github.com/gdsdhol-stack/gdsdhol-stack.github.io) is already created.
+Place a square portrait at `public/images/me.jpg` to display it automatically on `/about/` on the next build.
 
-1. Push the committed `main` branch (GitHub will prompt for sign-in via macOS Keychain / browser or `gh auth login`):
-   ```bash
-   git push -u origin main
-   ```
-2. On GitHub, open **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
-3. Wait ~1 minute—your site will be live at **https://gdsdhol-stack.github.io/** with free HTTPS and auto-redeploy on every push.
+## Deployment
 
----
-
-## 3. Add a Pipeline or Canva Assets
-
-- Drop a new `.md` file in `src/content/pipelines/` (see `src/content/guides/adding-a-pipeline.md`).
-- Export Canva Pro Lite graphics into `public/images/` (sizes listed in [`public/images/README.md`](public/images/README.md)).
+Pushing to `main` runs `.github/workflows/deploy.yml` and publishes `dist/` to GitHub Pages.

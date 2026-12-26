@@ -8,26 +8,14 @@ interface Props {
   description?: string;
 }
 
-const { title, description = SITE.tagline } = Astro.props;
+const { title, description = SITE.description } = Astro.props;
 const pageTitle = title ? `${title} | ${SITE.title}` : SITE.title;
 const currentPath = Astro.url.pathname;
 
-const navItems = [
-  { label: 'Home', href: withBase('/') },
-  { label: 'Pipelines', href: withBase('/pipelines/') },
-  { label: '.docx Cleaner', href: withBase('/tools/docx-cleaner/') },
-  { label: 'Guides', href: withBase('/guides/') },
-  { label: 'About', href: withBase('/about/') },
-];
-
-function isCurrent(href: string): boolean {
-  const cleanHref = href.endsWith('/') ? href : `${href}/`;
-  const cleanCurrent = currentPath.endsWith('/') ? currentPath : `${currentPath}/`;
-  if (cleanHref === withBase('/')) {
-    return cleanCurrent === cleanHref;
-  }
-  return cleanCurrent.startsWith(cleanHref);
-}
+const homePath = withBase('/');
+const aboutPath = withBase('/about/');
+const isHome = currentPath === homePath || currentPath === homePath.replace(/\/$/, '');
+const isAbout = currentPath === aboutPath || currentPath === aboutPath.replace(/\/$/, '');
 ---
 
 <!DOCTYPE html>
@@ -56,37 +44,21 @@ function isCurrent(href: string): boolean {
 
     <header class="site-header">
       <div class="container header-inner">
-        <a href={withBase('/')} class="brand">
-          <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
-            <rect width="64" height="64" rx="14" fill="#0b6e6f" />
-            <g fill="none" stroke="#f8f7f3" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M16 20h14l6 12h12" />
-              <path d="M16 44h14l6-12" />
-              <circle cx="14" cy="20" r="3.5" fill="#f8f7f3" />
-              <circle cx="14" cy="44" r="3.5" fill="#f8f7f3" />
-              <circle cx="50" cy="32" r="4" fill="#f0b35e" stroke="#f0b35e" />
-            </g>
-          </svg>
-          <span>{SITE.title}</span>
-        </a>
-
-        <div class="header-controls">
-          <nav aria-label="Primary">
-            <ul class="nav-list">
-              {navItems.map((item) => (
-                <li>
-                  <a
-                    href={item.href}
-                    aria-current={isCurrent(item.href) ? 'page' : undefined}
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <ThemeToggle />
-        </div>
+        <a href={homePath} class="brand">{SITE.title}</a>
+        <nav class="site-nav" aria-label="Primary">
+          <ul class="nav-list">
+            <li>
+              <a href={homePath} aria-current={isHome ? 'page' : undefined}>Home</a>
+            </li>
+            <li>
+              <a href={withBase('/#research')}>Research</a>
+            </li>
+            <li>
+              <a href={aboutPath} aria-current={isAbout ? 'page' : undefined}>About me</a>
+            </li>
+          </ul>
+        </nav>
+        <ThemeToggle />
       </div>
     </header>
 
@@ -95,15 +67,17 @@ function isCurrent(href: string): boolean {
     </main>
 
     <footer class="site-footer">
-      <div class="container footer-inner">
-        <p>
-          © 2026 {SITE.author} · Built with <a href="https://astro.build" target="_blank" rel="noopener noreferrer">Astro</a> &amp; hosted free on GitHub Pages.
-        </p>
+      <div class="container">
         <ul class="footer-links">
-          <li><a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a></li>
-          <li><a href={SITE.scholarUrl} target="_blank" rel="noopener noreferrer">Google Scholar</a></li>
-          <li><a href={SITE.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-          <li><a href={withBase('/guides/adding-a-pipeline/')}>Add a Pipeline</a></li>
+          <li>
+            <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
+          </li>
+          <li>
+            <a href={SITE.scholarUrl} target="_blank" rel="noopener noreferrer">Google Scholar</a>
+          </li>
+          <li>
+            <a href={SITE.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </li>
         </ul>
       </div>
     </footer>

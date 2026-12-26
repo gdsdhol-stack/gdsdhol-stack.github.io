@@ -1,5 +1,5 @@
 {
-  "name": "science-pipelines-hub",
+  "name": "gagandeep-singh-site",
   "type": "module",
   "version": "0.1.0",
   "private": true,
@@ -11,10 +11,6 @@
     "check": "astro check"
   },
   "dependencies": {
-    "astro": "latest",
-    "jszip": "^3.10.1"
-  },
-  "devDependencies": {
-    "@types/jszip": "^3.4.1"
+    "astro": "latest"
   }
 }

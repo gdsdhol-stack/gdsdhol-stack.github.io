@@ -1,10 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="14" fill="#0b6e6f"/>
-  <g fill="none" stroke="#f8f7f3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M16 20h14l6 12h12"/>
-    <path d="M16 44h14l6-12"/>
-    <circle cx="14" cy="20" r="3.5" fill="#f8f7f3"/>
-    <circle cx="14" cy="44" r="3.5" fill="#f8f7f3"/>
-    <circle cx="50" cy="32" r="4" fill="#f0b35e" stroke="#f0b35e"/>
-  </g>
+  <rect width="64" height="64" rx="8" fill="#0b6e6f"/>
+  <text
+    x="32"
+    y="42"
+    text-anchor="middle"
+    font-family="Georgia, Cambria, serif"
+    font-size="30"
+    font-weight="700"
+    fill="#f8f7f3"
+    letter-spacing="-1"
+  >GS</text>
 </svg>

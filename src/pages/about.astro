@@ -1,106 +1,25 @@
 ---
-import fs from 'node:fs';
-import path from 'node:path';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE, withBase } from '../data/site';
+import { withBase } from '../data/site';
 
-const hasPortrait = fs.existsSync(path.resolve(process.cwd(), 'public/images/me.jpg'));
+const cvUrl = withBase('/cv/');
 ---
 
 <BaseLayout
-  title="About me"
-  description="Research background, career history, and selected publications of Gagandeep Singh, Ph.D."
+  title="About"
+  description="Biography and Curriculum Vitae of Gagandeep Singh, Ph.D."
+  canonicalPath="/cv/"
 >
+  <meta http-equiv="refresh" content={`0;url=${cvUrl}`} />
   <section class="page-intro">
     <div class="container">
-      <div class="about-intro">
-        <div>
-          <h1>About me</h1>
-          <p class="lead">
-            My research spans BSL-3 and ABSL-3 studies in cattle, swine, ferrets, mice and guinea
-            pigs, with more than 40 peer-reviewed publications.
-          </p>
-        </div>
-        {hasPortrait && (
-          <img
-            src={withBase('/images/me.jpg')}
-            alt="Gagandeep Singh"
-            class="portrait"
-            width="200"
-            height="200"
-          />
-        )}
-      </div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="career-heading">
-    <div class="container section-grid">
-      <h2 id="career-heading">Career</h2>
-      <ul class="editorial-list">
-        <li>
-          <span class="item-title">Kansas State University:</span>{' '}
-          <span class="item-text">
-            Senior Research Fellow, Veterinary Virology and Immunology, with Prof. Juergen Richt
-            (CEEZAD)
-          </span>
-        </li>
-        <li>
-          <span class="item-title">Icahn School of Medicine at Mount Sinai:</span>{' '}
-          <span class="item-text">
-            postdoctoral fellow with Dr. Michael Schotsaert; letter of recognition from Dr. Anthony
-            Fauci for work in the NIH SAVE program
-          </span>
-        </li>
-        <li>
-          <span class="item-title">Albert Einstein College of Medicine:</span>{' '}
-          <span class="item-text">postdoctoral research with Dr. Felipe Diaz-Griffero</span>
-        </li>
-        <li>
-          <span class="item-title">North Dakota State University:</span>{' '}
-          <span class="item-text">
-            Ph.D. with Dr. Sheela Ramamoorthy, then Research Specialist (swine vaccines)
-          </span>
-        </li>
-        <li>
-          <span class="item-title">GADVASU, India:</span>{' '}
-          <span class="item-text">M.Sc. Biotechnology and Research Fellow</span>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="publications-heading">
-    <div class="container section-grid">
-      <h2 id="publications-heading">Selected publications</h2>
-      <div>
-        <ul class="pub-list">
-          <li>
-            Singh G et al. Compartmentalized cytokine networks and systemic immune remodelling in
-            bovine mammary H5N1 infection.{' '}<em>Emerging Microbes &amp; Infections</em>, 2026.
-          </li>
-          <li>
-            Halwe NJ et al. H5N1 clade 2.3.4.4b dynamics in experimentally infected calves and cows.{' '}
-            <em>Nature</em>, 2025.
-          </li>
-          <li>
-            Singh G et al. Detection and characterization of H5N1 HPAIV in environmental samples from
-            a dairy farm.{' '}<em>Virus Genes</em>, 2024.
-          </li>
-          <li>
-            Kusakabe T et al. Fungal microbiota sustains lasting immune activation of neutrophils and
-            their progenitors in severe COVID-19.{' '}<em>Nature Immunology</em>, 2023.
-          </li>
-          <li>
-            Carreño JM et al. Activity of convalescent and vaccine serum against SARS-CoV-2 Omicron.{' '}
-            <em>Nature</em>, 2022.
-          </li>
-        </ul>
-        <p class="pub-more">
-          <a href={SITE.scholarUrl} target="_blank" rel="noopener noreferrer">
-            All publications on Google Scholar
-          </a>
-        </p>
+      <h1>Biography &amp; Curriculum Vitae</h1>
+      <p class="lead">
+        This page has moved to the expanded <a href={cvUrl}>Curriculum Vitae &amp; Biography</a>{' '}
+        page.
+      </p>
+      <div class="actions">
+        <a href={cvUrl} class="btn btn-primary">Continue to CV</a>
       </div>
     </div>
   </section>

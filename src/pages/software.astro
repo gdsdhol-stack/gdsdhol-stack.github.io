@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { RESEARCH_VISION, SOFTWARE_PROJECTS } from '../data/content';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Software & Computational Immunology"
+  description="Open-source Python packages by Gagandeep Singh, Ph.D.: phylodeconv (v0.9.0) for 11-species immune deconvolution and ImmunoChronos (v1.4.8) with ic-audit (v1.4.7) for single-cell temporal signaling and spatial CCC auditing."
+  canonicalPath="/software/"
+>
+  <section class="page-intro">
+    <div class="container">
+      <p class="eyebrow">Computational Immunology · Open Source</p>
+      <h1>Software &amp; Analytical Frameworks</h1>
+      <p class="lead">
+        Open-source, MIT-licensed Python packages designed to bridge wet-lab comparative immunology
+        with rigorous bulk and single-cell transcriptomic inference across human, laboratory, and
+        veterinary host species.
+      </p>
+      <div class="actions">
+        <a href={SITE.githubUrl} class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+          GitHub (@gdsdhol-stack)
+        </a>
+        <a
+          href={SITE.phylodeconvAppUrl}
+          class="btn btn-secondary"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Launch phylodeconv Web App
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {SOFTWARE_PROJECTS.map((sw) => (
+    <section class="section" aria-labelledby={`sw-${sw.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}>
+      <div class="container section-grid">
+        <div>
+          <h2 id={`sw-${sw.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}>{sw.name}</h2>
+          <p class="rail-note">
+            <span class="badge badge-mono">{sw.version}</span>
+          </p>
+          <p class="rail-note">{sw.license}</p>
+        </div>
+
+        <article class="editorial-card editorial-card-spacious">
+          <p class="lead-inline">{sw.tagline}</p>
+          <p class="item-text">{sw.problem}</p>
+
+          <h3 class="subhead">Key Capabilities</h3>
+          <ul class="bullet-list">
+            {sw.highlights.map((h) => (
+              <li>{h}</li>
+            ))}
+          </ul>
+
+          <div class="code-strip">
+            <span class="code-label">Quick install</span>
+            <code>{sw.install}</code>
+          </div>
+
+          <p class="card-subnote">{sw.scopeNote}</p>
+
+          <div class="actions">
+            {sw.links.map((lnk) => (
+              <a
+                href={lnk.href}
+                class={lnk.primary ? 'btn btn-primary' : 'btn btn-secondary'}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {lnk.label}
+              </a>
+            ))}
+          </div>
+        </article>
+      </div>
+    </section>
+  ))}
+
+  <section class="section" aria-labelledby="open-data-heading">
+    <div class="container section-grid">
+      <h2 id="open-data-heading">Open Datasets &amp; SOPs</h2>
+      <ul class="editorial-list">
+        {RESEARCH_VISION.modelsAndOpenScience.map((item) => (
+          <li>
+            <span class="item-title">{item.label}:</span>{' '}
+            <span class="item-text">{item.value}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

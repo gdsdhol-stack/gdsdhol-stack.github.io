@@ -1,21 +1,56 @@
 ---
 import '../styles/global.css';
 import ThemeToggle from '../components/ThemeToggle.astro';
-import { SITE, withBase } from '../data/site';
+import { NAV_ITEMS, SITE, withBase } from '../data/site';
 
 interface Props {
   title?: string;
   description?: string;
+  canonicalPath?: string;
 }
 
-const { title, description = SITE.description } = Astro.props;
-const pageTitle = title ? `${title} | ${SITE.title}` : SITE.title;
+const { title, description = SITE.description, canonicalPath } = Astro.props;
+const pageTitle = title ? `${title} | ${SITE.title}` : `${SITE.title} — ${SITE.roleHeadline}`;
 const currentPath = Astro.url.pathname;
+const normalizedCurrent = currentPath.endsWith('/') ? currentPath : `${currentPath}/`;
+const canonicalUrl = new URL(canonicalPath ?? normalizedCurrent, SITE.siteUrl).toString();
+const ogImageUrl = new URL(withBase('/images/me.jpg'), SITE.siteUrl).toString();
 
 const homePath = withBase('/');
-const aboutPath = withBase('/about/');
-const isHome = currentPath === homePath || currentPath === homePath.replace(/\/$/, '');
-const isAbout = currentPath === aboutPath || currentPath === aboutPath.replace(/\/$/, '');
+
+function isActive(href: string): boolean {
+  const target = withBase(href);
+  const normTarget = target.endsWith('/') ? target : `${target}/`;
+  return normalizedCurrent === normTarget;
+}
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Gagandeep Singh',
+  honorificSuffix: 'Ph.D.',
+  alternateName: 'Gagan Singh',
+  jobTitle: SITE.roleHeadline,
+  description: SITE.description,
+  url: SITE.siteUrl,
+  image: ogImageUrl,
+  email: `mailto:${SITE.email}`,
+  sameAs: [SITE.orcidUrl, SITE.scholarUrl, SITE.githubUrl, SITE.linkedinUrl],
+  alumniOf: [
+    { '@type': 'CollegeOrUniversity', name: 'North Dakota State University' },
+    { '@type': 'CollegeOrUniversity', name: 'Guru Angad Dev Veterinary and Animal Sciences University' },
+  ],
+  knowsAbout: [
+    'Molecular Virology',
+    'Viral Immunopathogenesis',
+    'HPAI H5N1 Influenza',
+    'Mucosal Immunology',
+    'Vaccine and Adjuvant Design',
+    'Mpox Virus',
+    'Single-Cell RNA Sequencing',
+    'Computational Immunology',
+  ],
+};
 ---
 
 <!DOCTYPE html>
@@ -34,10 +69,18 @@ const isAbout = currentPath === aboutPath || currentPath === aboutPath.replace(/
     </script>
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
   </head>
   <body>
     <a href="#content" class="skip-link visually-hidden">Skip to main content</a>
@@ -47,15 +90,16 @@ const isAbout = currentPath === aboutPath || currentPath === aboutPath.replace(/
         <a href={homePath} class="brand">{SITE.title}</a>
         <nav class="site-nav" aria-label="Primary">
           <ul class="nav-list">
-            <li>
-              <a href={homePath} aria-current={isHome ? 'page' : undefined}>Home</a>
-            </li>
-            <li>
-              <a href={withBase('/#research')}>Research</a>
-            </li>
-            <li>
-              <a href={aboutPath} aria-current={isAbout ? 'page' : undefined}>About me</a>
-            </li>
+            {NAV_ITEMS.map((item) => (
+              <li>
+                <a
+                  href={withBase(item.href)}
+                  aria-current={isActive(item.href) ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
           </ul>
         </nav>
         <ThemeToggle />
@@ -67,13 +111,21 @@ const isAbout = currentPath === aboutPath || currentPath === aboutPath.replace(/
     </main>
 
     <footer class="site-footer">
-      <div class="container">
+      <div class="container footer-inner">
+        <div class="footer-meta">
+          <p class="footer-name">{SITE.title}</p>
+          <p class="footer-sub">{SITE.roleHeadline} · ORCID {SITE.orcid}</p>
+        </div>
         <ul class="footer-links">
+          <li><a href={`mailto:${SITE.email}`}>Email</a></li>
           <li>
-            <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href={SITE.orcidUrl} target="_blank" rel="noopener noreferrer">ORCID</a>
           </li>
           <li>
             <a href={SITE.scholarUrl} target="_blank" rel="noopener noreferrer">Google Scholar</a>
+          </li>
+          <li>
+            <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
           </li>
           <li>
             <a href={SITE.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn</a>

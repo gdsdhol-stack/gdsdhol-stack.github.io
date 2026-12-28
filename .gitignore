@@ -1,9 +1,5 @@
-node_modules/
 dist/
 .astro/
-.env
-.env.*
-!.env.example
+node_modules/
 .DS_Store
-*.log
-linkedin.pdf
+npm-debug.log*

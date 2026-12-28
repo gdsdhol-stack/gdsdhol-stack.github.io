@@ -1,0 +1,246 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  ALL_PUBLICATIONS,
+  PATENTS,
+  PEER_REVIEWED_ARTICLES,
+  PREPRINTS,
+  PUBLICATION_TOPICS,
+  TALKS_AND_THESES,
+} from '../data/publications';
+import { SITE } from '../data/site';
+
+const firstAuthorCount = PEER_REVIEWED_ARTICLES.filter((p) => p.firstAuthor).length;
+const repCount = PEER_REVIEWED_ARTICLES.filter((p) => p.representative !== null).length;
+
+function formatAuthorsHtml(authors: string): string {
+  const escaped = authors
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;');
+  return escaped
+    .replace(/Singh, G\.\*/g, '<strong>Singh, G.*</strong>')
+    .replace(/Singh, G\.(?!\*)/g, '<strong>Singh, G.</strong>')
+    .replace(/Dhol, G\. S\./g, '<strong>Dhol, G. S.</strong>');
+}
+---
+
+<BaseLayout
+  title="Publications"
+  description="Complete Crossref-verified publication list of Gagandeep Singh, Ph.D.: 42 peer-reviewed articles, 3 bioRxiv preprints, 1 patent application (H5N1 neuraminidase antibodies), and academic theses."
+  canonicalPath="/publications/"
+>
+  <section class="page-intro">
+    <div class="container">
+      <p class="eyebrow">Verified Bibliography · ORCID {SITE.orcid}</p>
+      <h1>Publications &amp; Intellectual Property</h1>
+      <p class="lead">
+        {PEER_REVIEWED_ARTICLES.length} peer-reviewed journal articles ({firstAuthorCount} first or
+        co-first author; * denotes equal contribution), {PREPRINTS.length} bioRxiv preprints, and{' '}
+        {PATENTS.length} patent application (H5N1 neuraminidase-targeting monoclonal antibodies). Every listed article and preprint includes a
+        direct DOI link.
+      </p>
+      <div class="actions">
+        <a href={SITE.scholarUrl} class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+          Google Scholar
+        </a>
+        <a href={SITE.orcidUrl} class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+          ORCID Record
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="filter-heading">
+    <div class="container">
+      <h2 id="filter-heading" class="visually-hidden">Search and filter publications</h2>
+
+      <div class="filter-panel">
+        <div class="search-row">
+          <label for="pub-search" class="visually-hidden">Search publications</label>
+          <input
+            id="pub-search"
+            type="search"
+            class="search-input"
+            placeholder="Search by title, journal, year, co-author, or pathogen (e.g., H5N1, Nature, mpox)..."
+            autocomplete="off"
+          />
+          <p class="result-count" id="pub-count" aria-live="polite">
+            Showing {ALL_PUBLICATIONS.length} of {ALL_PUBLICATIONS.length} works
+          </p>
+        </div>
+
+        <div class="chip-row" role="group" aria-label="Filter publications by category">
+          <button type="button" class="filter-chip is-active" data-filter="all">
+            All ({ALL_PUBLICATIONS.length})
+          </button>
+          <button type="button" class="filter-chip" data-filter="first">
+            First / Co-First ({firstAuthorCount})
+          </button>
+          <button type="button" class="filter-chip" data-filter="rep">
+            Representative ({repCount})
+          </button>
+          <button type="button" class="filter-chip" data-filter="preprint">
+            Preprints ({PREPRINTS.length})
+          </button>
+          {PUBLICATION_TOPICS.map((topic) => (
+            <button type="button" class="filter-chip" data-filter={`topic:${topic}`}>
+              {topic}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <ol class="pub-list pub-list-full" id="pub-list">
+        {ALL_PUBLICATIONS.map((pub) => (
+          <li
+            class="pub-item"
+            data-kind={pub.kind}
+            data-first={pub.firstAuthor ? 'true' : 'false'}
+            data-rep={pub.representative !== null ? 'true' : 'false'}
+            data-tags={pub.tags.join('|')}
+            data-search={`${pub.year} ${pub.title} ${pub.journal} ${pub.authors} ${pub.tags.join(' ')} ${pub.doi}`.toLowerCase()}
+          >
+            <div class="pub-meta-row">
+              <span class="pub-year-tag">{pub.year}</span>
+              <span class="badge badge-accent">{pub.journal}</span>
+              {pub.kind === 'preprint' && <span class="badge">bioRxiv Preprint</span>}
+              {pub.firstAuthor && (
+                <span class="badge">{pub.coFirst ? 'Co-First Author' : 'First Author'}</span>
+              )}
+              {pub.representative !== null && (
+                <span class="badge badge-outline">Representative #{pub.representative}</span>
+              )}
+            </div>
+
+            <p class="pub-title">
+              <a href={pub.doiUrl} target="_blank" rel="noopener noreferrer">
+                {pub.title}
+              </a>
+            </p>
+
+            <p class="pub-authors" set:html={formatAuthorsHtml(pub.authors)} />
+
+            <p class="pub-citation-meta">
+              <em>{pub.journal}</em>
+              {pub.details ? `, ${pub.details}` : ''}.{' '}
+              <a href={pub.doiUrl} target="_blank" rel="noopener noreferrer">
+                https://doi.org/{pub.doi}
+              </a>
+            </p>
+          </li>
+        ))}
+      </ol>
+
+      <p id="pub-empty" class="empty-state" hidden>
+        No publications match the current search and filter selection.
+      </p>
+
+      <p class="footnote-note">
+        <em>Note on author disambiguation:</em> Five Mount Sinai collaborative articles include a
+        second researcher also named Gagandeep Singh; complete published author order is preserved
+        verbatim and verified via ORCID {SITE.orcid}.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="patents-heading">
+    <div class="container section-grid">
+      <h2 id="patents-heading">Patent &amp; IP</h2>
+      <ul class="editorial-list">
+        {PATENTS.map((pat) => (
+          <li>
+            <p class="item-title">
+              {pat.title} <span class="badge">{pat.status}</span>
+            </p>
+            <p class="item-venues">{pat.institution}</p>
+            <p class="item-text">{pat.summary}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="talks-heading">
+    <div class="container section-grid">
+      <h2 id="talks-heading">Seminars, Talks &amp; Theses</h2>
+      <div>
+        <h3 class="subhead">Invited Seminars</h3>
+        <ul class="bullet-list">
+          {TALKS_AND_THESES.invitedSeminars.map((t) => (
+            <li>{t}</li>
+          ))}
+        </ul>
+
+        <h3 class="subhead">Conference Communications</h3>
+        <ul class="bullet-list">
+          {TALKS_AND_THESES.conferenceCommunications.map((t) => (
+            <li>{t}</li>
+          ))}
+        </ul>
+
+        <h3 class="subhead">Academic Theses</h3>
+        <ul class="bullet-list">
+          {TALKS_AND_THESES.theses.map((t) => (
+            <li>{t}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const searchInput = document.getElementById('pub-search');
+    const chips = Array.from(document.querySelectorAll('.filter-chip'));
+    const items = Array.from(document.querySelectorAll('#pub-list .pub-item'));
+    const countEl = document.getElementById('pub-count');
+    const emptyEl = document.getElementById('pub-empty');
+    let activeFilter = 'all';
+
+    function applyFilter() {
+      const q = (searchInput?.value || '').trim().toLowerCase();
+      let visible = 0;
+
+      for (const el of items) {
+        const kind = el.dataset.kind || '';
+        const isFirst = el.dataset.first === 'true';
+        const isRep = el.dataset.rep === 'true';
+        const tags = (el.dataset.tags || '').split('|');
+        const haystack = el.dataset.search || '';
+
+        let matchFilter = true;
+        if (activeFilter === 'first') matchFilter = isFirst;
+        else if (activeFilter === 'rep') matchFilter = isRep;
+        else if (activeFilter === 'preprint') matchFilter = kind === 'preprint';
+        else if (activeFilter.startsWith('topic:')) {
+          const targetTopic = activeFilter.slice(6);
+          matchFilter = tags.includes(targetTopic);
+        }
+
+        const matchQuery = !q || haystack.includes(q);
+        const show = matchFilter && matchQuery;
+        el.hidden = !show;
+        if (show) visible += 1;
+      }
+
+      if (countEl) {
+        countEl.textContent = `Showing ${visible} of ${items.length} works`;
+      }
+      if (emptyEl) {
+        emptyEl.hidden = visible > 0;
+      }
+    }
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        activeFilter = chip.dataset.filter || 'all';
+        chips.forEach((c) => c.classList.toggle('is-active', c === chip));
+        applyFilter();
+      });
+    });
+
+    searchInput?.addEventListener('input', applyFilter);
+  })();
+</script>

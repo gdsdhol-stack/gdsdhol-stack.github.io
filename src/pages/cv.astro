@@ -1,0 +1,158 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { CV_DATA } from '../data/content';
+import { SITE, withBase } from '../data/site';
+
+const hasCvPdf = fs.existsSync(path.resolve(process.cwd(), 'public/cv/Gagandeep_Singh_CV.pdf'));
+---
+
+<BaseLayout
+  title="Curriculum Vitae"
+  description="Academic Curriculum Vitae of Gagandeep Singh, Ph.D.: appointments, education, grants, honors, editorial service, and international collaborations."
+  canonicalPath="/cv/"
+>
+  <section class="page-intro">
+    <div class="container">
+      <div class="about-intro">
+        <div>
+          <p class="eyebrow">Academic Curriculum Vitae</p>
+          <h1>{SITE.title}</h1>
+          <p class="lead">
+            {SITE.roleHeadline}. 14+ years of translational virology, high-containment preclinical
+            modeling (BSL-2/BSL-3/BSL-3Ag), mucosal vaccinology, and computational immunology across
+            North America, Europe, and India.
+          </p>
+          <ul class="inline-links" aria-label="Contact and identifiers">
+            <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+            <li>
+              <a href={SITE.orcidUrl} target="_blank" rel="noopener noreferrer">
+                ORCID {SITE.orcid}
+              </a>
+            </li>
+            <li>
+              <a href={SITE.scholarUrl} target="_blank" rel="noopener noreferrer">Google Scholar</a>
+            </li>
+            <li>
+              <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
+            </li>
+            <li>
+              <a href={SITE.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </li>
+          </ul>
+          <div class="actions no-print">
+            {hasCvPdf && (
+              <a href={withBase('/cv/Gagandeep_Singh_CV.pdf')} class="btn btn-primary" download>
+                Download CV (PDF)
+              </a>
+            )}
+            <button type="button" class={hasCvPdf ? 'btn btn-secondary' : 'btn btn-primary'} id="print-cv-btn">
+              Print / Save as PDF
+            </button>
+            <a href={withBase('/publications/')} class="btn btn-secondary">
+              Full Publication List
+            </a>
+          </div>
+        </div>
+
+        <picture>
+          <source srcset={withBase('/images/me.webp')} type="image/webp" />
+          <img
+            src={withBase('/images/me.jpg')}
+            alt="Gagandeep Singh, Ph.D."
+            class="portrait"
+            width="208"
+            height="208"
+          />
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="appointments-heading">
+    <div class="container section-grid">
+      <h2 id="appointments-heading">Appointments</h2>
+      <ul class="editorial-list">
+        {CV_DATA.appointments.map((a) => (
+          <li>
+            <p class="item-venues">{a.period}</p>
+            <p class="item-title">{a.role} — {a.institution}</p>
+            <p class="item-sub">{a.advisor}</p>
+            <p class="item-text">{a.summary}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="education-heading">
+    <div class="container section-grid">
+      <h2 id="education-heading">Education</h2>
+      <ul class="editorial-list">
+        {CV_DATA.education.map((e) => (
+          <li>
+            <p class="item-venues">{e.period}</p>
+            <p class="item-title">{e.degree}</p>
+            <p class="item-sub">{e.institution}</p>
+            <p class="item-text">{e.detail}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="funding-heading">
+    <div class="container section-grid">
+      <h2 id="funding-heading">Funding &amp; Proposals</h2>
+      <ul class="editorial-list">
+        {CV_DATA.grantsAndProposals.map((g) => (
+          <li>
+            <p class="item-venues">{g.year} · {g.role}</p>
+            <p class="item-title">{g.program}</p>
+            <p class="item-text">{g.scope}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="honors-heading">
+    <div class="container section-grid">
+      <h2 id="honors-heading">Honors &amp; Recognition</h2>
+      <ul class="bullet-list">
+        {CV_DATA.honors.map((h) => (
+          <li>{h}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="service-heading">
+    <div class="container section-grid">
+      <h2 id="service-heading">Editorial &amp; Institutional Service</h2>
+      <ul class="bullet-list">
+        {CV_DATA.service.map((s) => (
+          <li>{s}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="collab-heading">
+    <div class="container section-grid">
+      <h2 id="collab-heading">International Collaborations</h2>
+      <ul class="editorial-list">
+        {CV_DATA.collaborations.map((c) => (
+          <li><p class="item-text">{c}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  document.getElementById('print-cv-btn')?.addEventListener('click', () => {
+    window.print();
+  });
+</script>

@@ -1,84 +1,200 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE, withBase } from '../data/site';
+import { KEY_METRICS, SITE, withBase } from '../data/site';
+import { REPRESENTATIVE_PUBLICATIONS } from '../data/publications';
+import { RESEARCH_VISION, SOFTWARE_PROJECTS } from '../data/content';
 ---
 
-<BaseLayout>
-  <section class="page-intro">
+<BaseLayout canonicalPath="/">
+  <section class="page-intro hero-section">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">{SITE.eyebrow}</p>
+        <h1>How does host immunological history shape emerging viral disease?</h1>
+        <p class="lead">
+          I am <strong>{SITE.shortName}</strong>, a molecular virologist and infectious-disease
+          immunologist with 14+ years of research across viral pathogenesis, mucosal immunity,
+          rational vaccinology, and computational immunology, with research experience spanning
+          Kansas State University (Senior Fellow, 2024–2026) and the Icahn School of Medicine at
+          Mount Sinai (Postdoctoral Fellow, 2021–2024).
+        </p>
+        <div class="actions">
+          <a href={withBase('/research/')} class="btn btn-primary">Research Vision</a>
+          <a href={withBase('/publications/')} class="btn btn-secondary">Publications (42+3)</a>
+          <a href={withBase('/cv/')} class="btn btn-secondary">CV &amp; Contact</a>
+        </div>
+        <ul class="inline-links" aria-label="Academic profiles">
+          <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+          <li>
+            <a href={SITE.orcidUrl} target="_blank" rel="noopener noreferrer">
+              ORCID {SITE.orcid}
+            </a>
+          </li>
+          <li>
+            <a href={SITE.scholarUrl} target="_blank" rel="noopener noreferrer">Google Scholar</a>
+          </li>
+          <li>
+            <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">GitHub</a>
+          </li>
+        </ul>
+      </div>
+
+      <figure class="hero-portrait-wrap">
+        <picture>
+          <source srcset={withBase('/images/me.webp')} type="image/webp" />
+          <img
+            src={withBase('/images/me.jpg')}
+            alt="Portrait of Gagandeep Singh, Ph.D."
+            class="portrait portrait-hero"
+            width="240"
+            height="240"
+            fetchpriority="high"
+          />
+        </picture>
+        <figcaption class="portrait-caption">
+          BSL-3/BSL-3Ag Virology · Systems Immunology · Rational Vaccines
+        </figcaption>
+      </figure>
+    </div>
+
     <div class="container">
-      <h1>Why do different hosts respond differently to the same virus?</h1>
-      <p class="lead">
-        I am Gagandeep (Gagan) Singh, an immunovirologist at Kansas State University. I study
-        viral immunopathogenesis and vaccines, from cattle and swine to laboratory models.
-      </p>
-      <div class="actions">
-        <a href={withBase('/about/')} class="btn btn-primary">About me</a>
-        <a
-          href={SITE.scholarUrl}
-          class="btn btn-secondary"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Google Scholar
-        </a>
+      <div class="metrics-strip" aria-label="Career highlights">
+        {KEY_METRICS.map((m) => (
+          <div class="metric-item">
+            <div class="metric-value">{m.value}</div>
+            <div class="metric-label">{m.label}</div>
+            <div class="metric-detail">{m.detail}</div>
+          </div>
+        ))}
       </div>
     </div>
   </section>
 
   <section id="research" class="section" aria-labelledby="research-heading">
     <div class="container section-grid">
-      <h2 id="research-heading">Research</h2>
-      <ul class="editorial-list">
-        <li>
-          <span class="item-title">Host responses to influenza:</span>{' '}
-          <span class="item-text">
-            how H5N1 and other influenza A viruses shape immunity, including in the bovine mammary
-            gland.
-          </span>
-        </li>
-        <li>
-          <span class="item-title">Vaccines and antibodies:</span>{' '}
-          <span class="item-text">
-            vaccine and adjuvant design, mucosal immunity, breakthrough infection and antibody
-            responses.
-          </span>
-        </li>
-        <li>
-          <span class="item-title">Comparative immune profiling:</span>{' '}
-          <span class="item-text">
-            single-cell RNA-seq, flow cytometry, multiplex cytokine assays and computational
-            methods.
-          </span>
-        </li>
-      </ul>
+      <div>
+        <h2 id="research-heading">Research Vision</h2>
+        <p class="rail-note">
+          Connecting high-containment virology, mucosal immunology, rational vaccine design, and
+          cross-species computational biology.
+        </p>
+        <p class="rail-link">
+          <a href={withBase('/research/')}>Explore research vision &rarr;</a>
+        </p>
+      </div>
+
+      <div class="card-stack">
+        {RESEARCH_VISION.themes.map((theme) => (
+          <article class="editorial-card">
+            <p class="card-kicker">{theme.badge}</p>
+            <h3>{theme.title}</h3>
+            <p>{theme.summary}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="publications" class="section" aria-labelledby="pub-heading">
+    <div class="container section-grid">
+      <div>
+        <h2 id="pub-heading">Representative Publications</h2>
+        <p class="rail-note">
+          Selected from 42 peer-reviewed journal articles (12 first / co-first author) and 3
+          bioRxiv preprints.
+        </p>
+        <p class="rail-link">
+          <a href={withBase('/publications/')}>Browse &amp; filter all 45 works &rarr;</a>
+        </p>
+      </div>
+
+      <div>
+        <ol class="pub-list">
+          {REPRESENTATIVE_PUBLICATIONS.map((pub) => (
+            <li class="pub-card">
+              <div class="pub-meta-row">
+                <span class="badge badge-accent">{pub.journal} ({pub.year})</span>
+                {pub.firstAuthor && (
+                  <span class="badge">{pub.coFirst ? 'Co-First Author' : 'First Author'}</span>
+                )}
+              </div>
+              <p class="pub-title">
+                <a href={pub.doiUrl} target="_blank" rel="noopener noreferrer">
+                  {pub.title}
+                </a>
+              </p>
+              {pub.highlight && <p class="pub-takeaway">{pub.highlight}</p>}
+              <p class="pub-doi">
+                DOI:{' '}
+                <a href={pub.doiUrl} target="_blank" rel="noopener noreferrer">
+                  {pub.doi}
+                </a>
+              </p>
+            </li>
+          ))}
+        </ol>
+        <div class="actions">
+          <a href={withBase('/publications/')} class="btn btn-primary">All 42 Articles &amp; 3 Preprints</a>
+          <a href={SITE.scholarUrl} class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+            Google Scholar
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 
   <section id="software" class="section" aria-labelledby="software-heading">
     <div class="container section-grid">
-      <h2 id="software-heading">Software</h2>
+      <div>
+        <h2 id="software-heading">Open-Source Software</h2>
+        <p class="rail-note">
+          MIT-licensed computational immunology tools built for cross-species bulk RNA-seq and
+          time-resolved single-cell signaling analysis.
+        </p>
+        <p class="rail-link">
+          <a href={withBase('/software/')}>Documentation &amp; methods &rarr;</a>
+        </p>
+      </div>
+
+      <div class="two-col-cards">
+        {SOFTWARE_PROJECTS.map((sw) => (
+          <article class="editorial-card">
+            <div class="card-head-row">
+              <h3>{sw.name}</h3>
+              <span class="badge badge-mono">{sw.version}</span>
+            </div>
+            <p>{sw.tagline}</p>
+            <div class="actions actions-tight">
+              {sw.links.slice(0, 2).map((lnk) => (
+                <a
+                  href={lnk.href}
+                  class={lnk.primary ? 'btn btn-primary' : 'btn btn-secondary'}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {lnk.label}
+                </a>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section" aria-labelledby="contact-heading">
+    <div class="container section-grid">
+      <h2 id="contact-heading">Collaborations &amp; Inquiries</h2>
       <div>
         <p>
-          <strong>phylodeconv:</strong> estimates immune cell fractions from bulk RNA-seq across
-          vertebrate species.
+          I welcome collaborations in high-containment virology, mucosal vaccine and adjuvant
+          engineering, systems and computational immunology, as well as seminar invitations and
+          open-source software exchanges.
         </p>
         <div class="actions">
-          <a
-            href={SITE.phylodeconvAppUrl}
-            class="btn btn-primary"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Open the app
-          </a>
-          <a
-            href={SITE.githubUrl}
-            class="btn btn-secondary"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            My GitHub
-          </a>
+          <a href={`mailto:${SITE.email}`} class="btn btn-primary">Email {SITE.email}</a>
+          <a href={withBase('/teaching/')} class="btn btn-secondary">Teaching &amp; Mentoring</a>
+          <a href={withBase('/cv/')} class="btn btn-secondary">Full Academic CV</a>
         </div>
       </div>
     </div>

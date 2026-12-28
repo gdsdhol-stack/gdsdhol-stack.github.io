@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { RESEARCH_VISION } from '../data/content';
+import { withBase } from '../data/site';
+---
+
+<BaseLayout
+  title="Research Vision"
+  description="Broad research vision across viral pathogenesis, mucosal immunity, rational vaccine platforms, and cross-species computational immunology by Gagandeep Singh, Ph.D."
+  canonicalPath="/research/"
+>
+  <section class="page-intro">
+    <div class="container">
+      <p class="eyebrow">Research Vision</p>
+      <h1>{RESEARCH_VISION.unifyingQuestion}</h1>
+      <p class="lead">{RESEARCH_VISION.intro}</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="vision-themes-heading">
+    <div class="container section-grid">
+      <div>
+        <h2 id="vision-themes-heading">Core Vision Themes</h2>
+        <p class="rail-note">
+          Three interconnected scientific directions spanning viral pathogenesis, mucosal
+          countermeasures, and cross-species systems immunology.
+        </p>
+      </div>
+
+      <div class="card-stack">
+        {RESEARCH_VISION.themes.map((theme) => (
+          <article class="editorial-card editorial-card-spacious">
+            <p class="card-kicker">{theme.badge}</p>
+            <h3>{theme.title}</h3>
+            <p>{theme.summary}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="track-record-heading">
+    <div class="container section-grid">
+      <div>
+        <h2 id="track-record-heading">Contributions to Science</h2>
+        <p class="rail-note">
+          Four foundational pillars established across Kansas State University, Mount Sinai, Albert
+          Einstein, NDSU, and GADVASU.
+        </p>
+      </div>
+
+      <ul class="editorial-list">
+        {RESEARCH_VISION.contributions.map((c) => (
+          <li>
+            <p class="item-title">{c.title}</p>
+            <p class="item-venues">{c.venues}</p>
+            <p class="item-text">{c.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="models-heading">
+    <div class="container section-grid">
+      <div>
+        <h2 id="models-heading">Models, Containment &amp; Open Science</h2>
+        <p class="rail-note">
+          Operational readiness across BSL-3/BSL-3Ag facilities and public data repositories.
+        </p>
+      </div>
+
+      <div>
+        <ul class="editorial-list">
+          {RESEARCH_VISION.modelsAndOpenScience.map((item) => (
+            <li>
+              <span class="item-title">{item.label}:</span>{' '}
+              <span class="item-text">{item.value}</span>
+            </li>
+          ))}
+        </ul>
+        <div class="actions">
+          <a href={withBase('/publications/')} class="btn btn-primary">Explore Publications</a>
+          <a href={withBase('/software/')} class="btn btn-secondary">Computational Tools</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

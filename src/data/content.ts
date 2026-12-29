@@ -132,7 +132,7 @@ export const SOFTWARE_PROJECTS = [
   {
     name: 'ImmunoChronos & ic-audit',
     version: 'v1.5.0 / v1.4.7',
-    license: 'MIT License · Python Packages & Standalone CLI',
+    license: 'MIT License · Python Packages, CLI + Streamlit Web App',
     tagline:
       'Time-resolved single-cell cell–cell communication (CCC), multi-hop intracellular signaling cascade reconstruction, and calibration-aware spatial CCC auditing.',
     problem:
@@ -146,7 +146,9 @@ export const SOFTWARE_PROJECTS = [
     scopeNote:
       'Scope note: immunochronos and ic-audit are hypothesis-generation and statistical-auditing toolkits, not causal or biochemically verified signaling estimators.',
     links: [
-      { label: 'GitHub Repository', href: 'https://github.com/gdsdhol-stack/immunochronos', primary: true },
+      { label: 'Launch Streamlit App', href: 'https://immunochronos.streamlit.app/', primary: true },
+      { label: 'GitHub Repository', href: 'https://github.com/gdsdhol-stack/immunochronos', primary: false },
+      { label: 'Web App Source', href: 'https://github.com/gdsdhol-stack/immunochronos-app', primary: false },
       {
         label: 'User Manual',
         href: 'https://github.com/gdsdhol-stack/immunochronos/blob/main/docs/USER_MANUAL.md',
@@ -157,7 +159,7 @@ export const SOFTWARE_PROJECTS = [
   {
     name: 'scsexcal',
     version: 'v0.1.0',
-    license: 'MIT License · Lightweight Standalone Python Package',
+    license: 'MIT License · Python Package + Streamlit Web App',
     tagline:
       'Depth- and cell-type-calibrated sex ratio estimation and demultiplexing for pooled scRNA-seq.',
     problem:
@@ -171,7 +173,9 @@ export const SOFTWARE_PROJECTS = [
     scopeNote:
       'Pure NumPy, SciPy, and Pandas core (optional AnnData support) designed for fast, zero-bloat integration into single-cell preprocessing pipelines.',
     links: [
-      { label: 'GitHub Repository', href: 'https://github.com/gdsdhol-stack/scsexcal', primary: true },
+      { label: 'Launch Streamlit App', href: 'https://scscal.streamlit.app/', primary: true },
+      { label: 'GitHub Repository', href: 'https://github.com/gdsdhol-stack/scsexcal', primary: false },
+      { label: 'Web App Source', href: 'https://github.com/gdsdhol-stack/scsexcal-app', primary: false },
     ],
   },
 ];

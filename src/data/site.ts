@@ -20,9 +20,13 @@ export const SITE = {
   phylodeconvRepoUrl: 'https://github.com/gdsdhol-stack/phylodeconv',
   phylodeconvAppUrl: 'https://phylodeconv.streamlit.app/',
   immunochronosRepoUrl: 'https://github.com/gdsdhol-stack/immunochronos',
+  immunochronosAppUrl: 'https://immunochronos.streamlit.app/',
+  immunochronosAppRepoUrl: 'https://github.com/gdsdhol-stack/immunochronos-app',
   immunochronosManualUrl:
     'https://github.com/gdsdhol-stack/immunochronos/blob/main/docs/USER_MANUAL.md',
   scsexcalRepoUrl: 'https://github.com/gdsdhol-stack/scsexcal',
+  scsexcalAppUrl: 'https://scscal.streamlit.app/',
+  scsexcalAppRepoUrl: 'https://github.com/gdsdhol-stack/scsexcal-app',
 };
 
 export const NAV_ITEMS: NavItem[] = [

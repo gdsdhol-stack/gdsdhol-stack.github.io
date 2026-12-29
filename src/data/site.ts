@@ -22,6 +22,7 @@ export const SITE = {
   immunochronosRepoUrl: 'https://github.com/gdsdhol-stack/immunochronos',
   immunochronosManualUrl:
     'https://github.com/gdsdhol-stack/immunochronos/blob/main/docs/USER_MANUAL.md',
+  scsexcalRepoUrl: 'https://github.com/gdsdhol-stack/scsexcal',
 };
 
 export const NAV_ITEMS: NavItem[] = [
@@ -45,9 +46,9 @@ export const KEY_METRICS = [
     detail: 'BSL-2, BSL-3 & BSL-3Ag across rodent and large-animal models',
   },
   {
-    value: '2',
+    value: '3',
     label: 'Open-source Python tools',
-    detail: 'phylodeconv v0.9.0 · ImmunoChronos v1.4.8 / ic-audit v1.4.7',
+    detail: 'phylodeconv v0.9.0 · ImmunoChronos v1.5.0 / ic-audit v1.4.7 · scsexcal v0.1.0',
   },
   {
     value: '1',

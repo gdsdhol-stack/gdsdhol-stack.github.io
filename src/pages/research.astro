@@ -28,11 +28,38 @@ import { withBase } from '../data/site';
       </div>
 
       <div class="card-stack">
-        {RESEARCH_VISION.themes.map((theme) => (
+        {RESEARCH_VISION.themes.map((theme, idx) => (
           <article class="editorial-card editorial-card-spacious">
             <p class="card-kicker">{theme.badge}</p>
             <h3>{theme.title}</h3>
             <p>{theme.summary}</p>
+            {theme.figure && (
+              <figure class="research-figure">
+                <div class={theme.figure.narrow ? 'figure-frame figure-frame-narrow' : 'figure-frame'}>
+                  <img
+                    src={withBase(theme.figure.src)}
+                    alt={theme.figure.alt}
+                    width={theme.figure.width}
+                    height={theme.figure.height}
+                    loading={idx === 0 ? 'eager' : 'lazy'}
+                    fetchpriority={idx === 0 ? 'high' : undefined}
+                  />
+                </div>
+                <figcaption>
+                  {theme.figure.captionPrefix}
+                  <em>{theme.figure.journal}</em>
+                  {theme.figure.captionSuffix} (
+                  <a
+                    href={theme.figure.linkUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {theme.figure.linkLabel}
+                  </a>
+                  , {theme.figure.license}).
+                </figcaption>
+              </figure>
+            )}
           </article>
         ))}
       </div>

@@ -9,18 +9,60 @@ export const RESEARCH_VISION = {
       title: 'Immunological History & Host Diversity in Emerging Viral Disease',
       summary:
         'Investigating how prior microbial exposures, innate immune imprinting, and host genetic background shape susceptibility, viral tissue tropism, and immunopathology across high-consequence zoonotic and respiratory pathogens.',
+      figure: {
+        src: '/images/research-influenza-bmsc.png',
+        alt: 't-SNE embeddings, cell-population shifts, and enriched biological pathways comparing control and bovine H5N1-exposed bovine milk somatic cells',
+        width: 1110,
+        height: 1500,
+        narrow: true,
+        captionPrefix:
+          'Single-cell population shifts and enriched biological pathways in control versus bovine H5N1-exposed bovine milk somatic cells (bMSCs). From Singh G et al., ',
+        journal: 'Viruses',
+        captionSuffix: ', 2025',
+        linkLabel: 'doi:10.3390/v17060811',
+        linkUrl: 'https://doi.org/10.3390/v17060811',
+        license: 'CC BY 4.0',
+      },
     },
     {
       badge: 'Vision Theme 2 · Mucosal Immunity & Countermeasures',
       title: 'Rational Vaccines, Adjuvants & Durable Mucosal Protection',
       summary:
         'Advancing modular vaccine delivery, adjuvant design, and antibody-mediated immunity to establish durable protection at mucosal portals of viral entry—bridging systemic immunogenicity with transmission-blocking defense.',
+      figure: {
+        src: '/images/research-vaccines-neutralization.png',
+        alt: 'Box plots of SARS-CoV-2 neutralization ID50 titers in vaccinated versus unvaccinated hamsters and antigenic cartography maps across WA1/2020, Alpha, Beta, Delta, and Mu variants',
+        width: 1500,
+        height: 1355,
+        narrow: true,
+        captionPrefix:
+          'Neutralizing antibody titers (ID50) against WA1/2020 and variants of concern alongside antigenic cartography maps after breakthrough infection in vaccinated hamsters. From Diego JG, Singh G et al., ',
+        journal: 'PLOS Pathogens',
+        captionSuffix: ', 2024',
+        linkLabel: 'doi:10.1371/journal.ppat.1011805',
+        linkUrl: 'https://doi.org/10.1371/journal.ppat.1011805',
+        license: 'CC BY 4.0',
+      },
     },
     {
       badge: 'Vision Theme 3 · Systems & Computational Immunology',
       title: 'Cross-Species Single-Cell & Quantitative Immune Profiling',
       summary:
         'Combining high-dimensional cellular profiling with open-source computational methods to decode conserved and species-specific immune trajectories across preclinical models, agricultural hosts, and human cohorts.',
+      figure: {
+        src: '/images/research-comparative-phylodeconv.png',
+        alt: 'Healthy-baseline granulocyte calibration across eight human, dog, swine, and horse cohorts, developmental shift between adults and infants, and operational diagnostics comparing reference panels',
+        width: 1800,
+        height: 573,
+        narrow: false,
+        captionPrefix:
+          'Cross-species healthy-baseline granulocyte calibration across eight human, dog, swine, and horse cohorts, developmental shift analysis, and operational reference-panel diagnostics. From ',
+        journal: 'phylodeconv v0.8.0 benchmark assets',
+        captionSuffix: '',
+        linkLabel: 'github.com/gdsdhol-stack/phylodeconv',
+        linkUrl: 'https://github.com/gdsdhol-stack/phylodeconv',
+        license: 'MIT License',
+      },
     },
   ],
   contributions: [
@@ -89,14 +131,14 @@ export const SOFTWARE_PROJECTS = [
   },
   {
     name: 'ImmunoChronos & ic-audit',
-    version: 'v1.4.8 / v1.4.7',
+    version: 'v1.5.0 / v1.4.7',
     license: 'MIT License · Python Packages & Standalone CLI',
     tagline:
       'Time-resolved single-cell cell–cell communication (CCC), multi-hop intracellular signaling cascade reconstruction, and calibration-aware spatial CCC auditing.',
     problem:
       'Conventional cluster-averaged cell–cell communication tools obscure rare responder subsets, ignore temporal ordering across signaling relays, and inflate false positives when spatial autocorrelation is left unaudited.',
     highlights: [
-      'immunochronos (v1.4.8): single-cell signaling state scoring, physical time calibration (Modes 1–3), grid-aware temporal interaction inference, directional temporal-order permutation tests, multi-hop DAG cascades, and exploratory pathway blockade sensitivity.',
+      'immunochronos (v1.5.0): single-cell signaling state scoring, physical time calibration (Modes 1–3), grid-aware temporal interaction inference, directional temporal-order permutation tests, multi-hop DAG cascades, and exploratory pathway blockade sensitivity.',
       'Bundled curated signaling ontologies (PBMC-24, Pan-109, Core-180, and 5,005 consensus entries) with bidirectional transcription-factor verification and optional CZ CELLxGENE Census streaming.',
       'ic-audit (v1.4.7): standalone, tool-agnostic spatial CCC statistical auditor implementing SAR_Error, MEM, GP_Residual, Ridge, Mixed-Effects, matched decoys, spatial block bootstrap, and empirical-quantile minimum detectable effects.',
     ],
@@ -110,6 +152,26 @@ export const SOFTWARE_PROJECTS = [
         href: 'https://github.com/gdsdhol-stack/immunochronos/blob/main/docs/USER_MANUAL.md',
         primary: false,
       },
+    ],
+  },
+  {
+    name: 'scsexcal',
+    version: 'v0.1.0',
+    license: 'MIT License · Lightweight Standalone Python Package',
+    tagline:
+      'Depth- and cell-type-calibrated sex ratio estimation and demultiplexing for pooled scRNA-seq.',
+    problem:
+      'In shallow or 10x 5′ droplet scRNA-seq, nuclear XIST suffers ~90–95% dropout in female cells while ChrY panels including RPS4Y1 detect ~45–55% of males. Naive Male/(Male+Female) calling discards undetermined cells—mathematically turning a true 50:50 pool into ~85–90% Male with strong depth and lineage bias.',
+    highlights: [
+      'Cell-type- and UMI-depth-stratified two-component mixture EM (Poisson & Negative Binomial bounds) reporting marker sensitivities and unbiased cohort sex ratios.',
+      'Per-cell Bayesian posterior calling combining an expanded 17-gene non-PAR ChrY panel, XIST/TSIX, and 13 ChrX X-inactivation escape genes.',
+      'Builds 1:1 sex-balanced, cell-type- and UMI-matched subsets for downstream DE/signaling, plus pseudobulk donor-cluster sex assignment for Souporcell/Vireo outputs.',
+    ],
+    install: 'pip install git+https://github.com/gdsdhol-stack/scsexcal.git',
+    scopeNote:
+      'Pure NumPy, SciPy, and Pandas core (optional AnnData support) designed for fast, zero-bloat integration into single-cell preprocessing pipelines.',
+    links: [
+      { label: 'GitHub Repository', href: 'https://github.com/gdsdhol-stack/scsexcal', primary: true },
     ],
   },
 ];

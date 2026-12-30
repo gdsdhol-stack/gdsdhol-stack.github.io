@@ -34,7 +34,6 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'Research', href: '/research/' },
   { label: 'Publications', href: '/publications/' },
   { label: 'Software', href: '/software/' },
-  { label: 'Teaching', href: '/teaching/' },
   { label: 'CV', href: '/cv/' },
 ];
 

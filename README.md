@@ -8,7 +8,6 @@ Academic research portfolio built with [Astro](https://astro.build/) and deploye
 - `src/pages/research.astro` — Broad research vision themes, published contributions to science, containment capabilities, and open-science depositions
 - `src/pages/publications.astro` — Searchable and filterable list of all 42 peer-reviewed articles, 3 bioRxiv preprints, 1 patent application, talks, and theses
 - `src/pages/software.astro` — Open-source computational immunology packages (`phylodeconv` v0.9.0 and `ImmunoChronos` v1.4.8 / `ic-audit` v1.4.7)
-- `src/pages/teaching.astro` — Teaching philosophy, classroom experience, trainee mentorship outcomes, and course readiness
 - `src/pages/cv.astro` — Printable structured CV, appointments, grants, honors, service, and collaborations
 - `src/pages/about.astro` — Compatibility redirect to `/cv/` so existing `/about/` links never break
 - `src/data/` — Structured TypeScript data (`site.ts`, `publications.ts`, `content.ts`)
